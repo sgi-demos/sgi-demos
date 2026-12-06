@@ -19,6 +19,7 @@ LOG_DIR = logs
 # (ep-1994/decomp) log as ep-1994-decomp.
 define build
 	@rm -rf $(LOG_DIR) ; mkdir -p $(LOG_DIR) ; \
+	date +%s > $(LOG_DIR)/.start ; \
 	for item in $(2) ; do \
 	    name=$$(echo $${item#*/} | tr / -) ; \
 	    echo "" ; echo "BUILDING: $$name" ; echo "" ; \
@@ -38,6 +39,8 @@ define build
 	    printf "%-22s %12s %12s %13s\n" $$name $${errs:-?} $${warns:-?} $$rc ; \
 	done ; \
 	echo "==============================================================" ; \
+	secs=$$(( $$(date +%s) - $$(cat $(LOG_DIR)/.start) )) ; \
+	printf "TOTAL TIME: %dm %02ds\n" $$((secs / 60)) $$((secs % 60)) ; \
 	if [ $$fail -ne 0 ] ; then \
 	    echo "BUILD FAILED: See $(LOG_DIR)/<target>.log for details." ; \
 	    exit 1 ; \
