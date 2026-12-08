@@ -39,14 +39,14 @@ define build
 	    printf "%-22s %12s %12s %13s\n" $$name $${errs:-?} $${warns:-?} $$rc ; \
 	done ; \
 	echo "==============================================================" ; \
-	secs=$$(( $$(date +%s) - $$(cat $(LOG_DIR)/.start) )) ; \
-	printf "TOTAL TIME: %dm %02ds\n" $$((secs / 60)) $$((secs % 60)) ; \
 	if [ $$fail -ne 0 ] ; then \
 	    echo "BUILD FAILED: See $(LOG_DIR)/<target>.log for details." ; \
-	    exit 1 ; \
 	else \
 	    echo "BUILD OK: All targets built." ; \
-	fi
+	fi ; \
+	secs=$$(( $$(date +%s) - $$(cat $(LOG_DIR)/.start) )) ; \
+	printf "TOTAL TIME: %dm %02ds\n" $$((secs / 60)) $$((secs % 60)) ; \
+	exit $$fail
 endef
 
 all:
